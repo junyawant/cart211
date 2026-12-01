@@ -283,3 +283,52 @@ footer {
   padding: 28px 12px;
   color: var(--muted);
 }
+
+/* ----- image logo ----- */
+.logo-img {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+  height: auto;
+}
+
+.topbar .logo img {
+  display: block;
+  height: 50px;
+  width: auto;
+}
+
+/* flip the lightness on dark pages so the charred matches stay visible */
+body.dark .logo-img,
+body.dark .topbar .logo img {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* ----- CLEAN VIEW: ONE CENTRED COLUMN, NO SIDE PANEL ----- */
+body:not(.dark) .col-side { display: none; }
+body:not(.dark) .layout { grid-template-columns: 1fr; max-width: 568px; }
+body:not(.dark) .col-results { padding-right: 0; }
+
+/* ----- STORY LINE ABOVE THE SEARCH BAR ----- */
+.story {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto 22px;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--muted);
+}
+body.dark .story { display: none; }
+
+/* ----- ABOUT PAGE ----- */
+.about {
+  flex: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 24px 60px;
+}
+.about h1 { font-size: 20px; font-weight: 400; color: var(--muted); margin: 0 0 18px; }
+.about p { margin: 0 0 22px; font-size: 20px; line-height: 1.6; }
+.about .source { margin: 40px 0 28px; font-size: 14px; color: var(--muted); }

@@ -16,14 +16,14 @@
     <meta name="copyright" content="Copyright Erica Galvez, student project 2026">
 
     <link rel="stylesheet" href="styles.css">
-</head>
+</head> 
 
 <body class="results" data-page="results">
     <!--Main Wrapper-->
     <div id="wrapper">
 
         <header class="topbar">
-            <a class="logo" href="index.html">[logo]</a>
+            <a class="logo" href="index.html"><img src="assets/burnout2.png" alt="Home"></a>
             <div class="topright">
                 <nav class="toggle" aria-label="View">
                     <button type="button" id="btn-clean" class="on">clean</button> |
@@ -32,6 +32,9 @@
                 <span class="lock-note" id="lock-note" hidden>view locked</span>
             </div>
         </header>
+
+        <!-- story line, filled in by script.js -->
+        <p class="story" id="story">You keep searching, unable to find something that helps.</p>
 
         <form class="search results-bar" action="results.html" method="get">
             <input type="search" name="q" value="why can’t I sleep" aria-label="Search">
@@ -49,9 +52,6 @@
             </article>
 
             <aside class="col-side">
-                <!-- clean view, stage 2+: quiet session line -->
-                <p class="quiet" id="session" hidden></p>
-
                 <!-- shadow view: the profile -->
                 <section id="ledger" hidden>
                     <p class="side-title">Shadow profile</p>
@@ -60,7 +60,7 @@
                     <p class="counter" id="counter"></p>
                 </section>
 
-                <!-- reveal card, stage 3+ -->
+                <!-- reveal card, stage 3+ (shadow view only) -->
                 <div class="card" id="reveal" hidden>
                     <p id="r-hint">Hover or tap an underlined item to see what it reveals.</p>
                     <dl id="r-body" hidden>
