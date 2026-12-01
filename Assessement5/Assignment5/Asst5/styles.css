@@ -667,5 +667,226 @@
         }
 
     }
+
+    /* ===== STORY PAGE ===== */
+
+/* Page title: left-aligned and smaller than the main h1 */
+.stories-title {
+    text-align: left;
+    font-size: 2em;
+    margin: 0 0 1em 0;
+    color: darkgray;
+}
+
+/* Image column: show the photo at its natural proportions, not a cropped square */
+.left-stories {
+    align-self: start;
+}
+
+.left-stories .im {
+    aspect-ratio: auto;
+    object-fit: contain;
+}
+
+/* Turn off the gallery hover effects (blur and zoom) on the story photo */
+.left-stories .im:hover,
+.pict .left-stories:hover img {
+    filter: none;
+    transform: none;
+    opacity: 1;
+}
+
+.left-stories {
+    cursor: default;
+}
+
+/* Text column: body uses weight 900, so reset it for comfortable reading */
+.stories {
+    text-align: left; /* justified text on a narrow column leaves ugly gaps */
+}
+
+.stories p {
+    font-weight: 400;
+    margin: 0 0 1.2em 0;
+    max-width: 65ch; /* keeps line length readable */
+}
+
+/* Larger opening letter for the first paragraph */
+.stories p:first-child::first-letter {
+    font-size: 2.2em;
+    font-weight: 900;
+}
+
+css
+.pict .left-stories,
+.pict .stories {
+    grid-column: 1 / -1; /* image and text each take the full width */
+}
+
+.pict .stories p {
+    max-width: none;
+}
+
+/* ===== NEWSPAPER STORY PAGE ===== */
+
+body.story-page {
+    background: #e9e3d3;
+    color: #1a1a1a;
+    font-family: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+}
+
+.story-page #wrapper {
+    background: #f9f6ee;
+    max-width: 1200px;
+    padding: 0 2em 1em;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.18);
+}
+
+/* --- Top bar: logo left, links right, thin rules --- */
+.story-page nav {
+    margin-top: 0;
+    padding: 1em 0;
+    font-size: 0.85em;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+.story-page nav a {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #1a1a1a;
+}
+
+.story-page .menuI_active {
+    color: #777;
+}
+
+/* --- Masthead (your h1) --- */
+.story-page h1 {
+    font-family: 'UnifrakturMaguntia', 'Old English Text MT', serif;
+    font-weight: 400;
+    text-align: center;
+    font-size: clamp(2.6em, 8vw, 5.5em);
+    line-height: 1;
+    margin: 0.5em 0 0.4em;
+    padding: 0.2em 0 0.3em;
+    border-top: 4px double #1a1a1a;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+/* --- Headline (your h2) --- */
+.story-page .stories-title,
+.story-page .stories_title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 900;
+    font-size: clamp(2.4em, 6vw, 4.5em);
+    line-height: 1.05;
+    text-align: left;
+    color: #1a1a1a;
+    margin: 0.3em 0 0.5em;
+    padding-bottom: 0.4em;
+    border-bottom: 1px solid #1a1a1a;
+}
+
+/* --- Layout: photo left, text in two columns right --- */
+.story-page .pict {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 2em;
+    align-items: start;
+}
+
+.story-page .left-stories,
+.story-page .left_stories {
+    grid-column: 1 / 6;
+    margin: 0;
+    cursor: default;
+    display: block;
+}
+
+.story-page .stories {
+    grid-column: 6 / 13;
+    column-count: 2;
+    column-gap: 2em;
+    column-rule: 1px solid #1a1a1a;
+    font-size: 0.95em;
+    line-height: 1.6;
+}
+
+/* --- Photo: black and white with a thin frame --- */
+.story-page .pict img.im {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    filter: grayscale(100%) contrast(1.1);
+    border: 1px solid #1a1a1a;
+    padding: 4px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+/* Turn off the gallery hover effects on this photo */
+.story-page .pict img.im:hover,
+.story-page .pict figure:hover img {
+    filter: grayscale(100%) contrast(1.1);
+    transform: none;
+    opacity: 1;
+}
+
+/* --- Body text --- */
+.story-page .stories p {
+    margin: 0 0 1em;
+    font-weight: 400;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+
+/* Drop cap */
+.story-page .stories p::first-letter {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 900;
+    font-size: 3.6em;
+    float: left;
+    line-height: 0.8;
+    padding: 0.08em 0.1em 0 0;
+}
+
+/* --- Footer --- */
+.story-page footer {
+    margin-top: 2em;
+    padding-top: 1em;
+    border-top: 4px double #1a1a1a;
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* --- Tablet and mobile --- */
+@media (max-width: 1024px) {
+    .story-page #wrapper {
+        padding: 0 1em 1em;
+    }
+
+    .story-page .pict .left-stories,
+    .story-page .pict .left_stories,
+    .story-page .pict .stories {
+        grid-column: 1 / -1;
+    }
+
+    .story-page .stories {
+        column-count: 1;
+        column-rule: none;
+        margin-top: 1.5em;
+    }
+}
+
+@media (min-width: 700px) and (max-width: 1024px) {
+    .story-page .stories {
+        column-count: 2;
+        column-rule: 1px solid #1a1a1a;
+    }
+}
            
     
