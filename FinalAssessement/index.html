@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body>
+<body data-page="home">
     <!--Main Wrapper-->
     <div id="wrapper">
 
@@ -26,9 +26,10 @@
             <a class="logo" href="index.html">[logo]</a>
             <div class="topright">
                 <nav class="toggle" aria-label="View">
-                    <a class="on" href="index.html">clean</a> |
-                    <a href="results2.html">shadow</a>
+                    <button type="button" id="btn-clean" class="on">clean</button> |
+                    <button type="button" id="btn-shadow">shadow</button>
                 </nav>
+                <span class="lock-note" id="lock-note" hidden>view locked</span>
             </div>
         </header>
 
@@ -39,10 +40,10 @@
             <form class="search" action="results.html" method="get">
                 <input type="search" name="q" placeholder="search" aria-label="Search">
                 <ul class="suggestions">
-                    <li><a href="results.html">why can’t I sleep</a></li>
-                    <li><a href="results.html">how to stop overthinking</a></li>
-                    <li><a href="results.html">melatonin dosage</a></li>
-                    <li><a href="results.html">am I burned out</a></li>
+                    <li><a href="results.html" data-search>why can’t I sleep</a></li>
+                    <li><a href="results.html" data-search>how to stop overthinking</a></li>
+                    <li><a href="results.html" data-search>melatonin dosage</a></li>
+                    <li><a href="results.html" data-search>am I burned out</a></li>
                 </ul>
             </form>
 
@@ -55,5 +56,6 @@
             This website was created as part of a school project. All content and design are copyright Erica Galvez, student, 2026.</small>
         </footer>
     </div>
+    <script src="script.js"></script>
 </body>
 </html>

@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="dark reflection-page">
+<body class="dark reflection-page" data-page="reflection">
     <!--Main Wrapper-->
     <div id="wrapper">
 
@@ -30,15 +30,8 @@
         <main class="reflection">
             <h1>What you gave away</h1>
 
-            <ul class="receipt">
-                <li><span>Search queries</span><span class="val">4</span></li>
-                <li><span>Time of day</span><span class="val">1:12 AM</span></li>
-                <li><span>Location</span><span class="val">Montréal, QC</span></li>
-                <li><span>Time spent on page</span><span class="val">48 s</span></li>
-                <li><span>Inferred mood</span><span class="val">low, anxious</span></li>
-                <li><span>Inferred routine</span><span class="val">irregular</span></li>
-                <li class="total"><span>Needed to find sleep tips</span><span class="val">1 of 6</span></li>
-            </ul>
+            <!-- receipt is written here by script.js -->
+            <ul class="receipt" id="receipt"></ul>
 
             <article>
                 <p class="idea">
@@ -46,15 +39,19 @@
                     needs to work, then used to predict and shape what we do next. The search box is
                     the part you see. The rest is the part that is sold.
                 </p>
+                <p class="source">Shoshana Zuboff, The Age of Surveillance Capitalism (2019)</p>
             </article>
 
             <p class="question">Did you ever agree to this?</p>
 
             <nav class="answers">
-                <a href="index.html">Yes</a>
-                <a href="index.html">No</a>
-                <a href="index.html">I didn’t know</a>
+                <a href="index.html" data-answer="yes">Yes</a>
+                <a href="index.html" data-answer="no">No</a>
+                <a href="index.html" data-answer="unknown">I didn’t know</a>
             </nav>
+
+            <p class="reply" id="reply" hidden></p>
+            <a class="next" id="restart" href="index.html" hidden>Start over</a>
         </main>
 
         <!--Footer-->
@@ -63,5 +60,6 @@
             This website was created as part of a school project. All content and design are copyright Erica Galvez, student, 2026.</small>
         </footer>
     </div>
+    <script src="script.js"></script>
 </body>
 </html>
